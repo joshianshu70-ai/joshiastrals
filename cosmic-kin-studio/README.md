@@ -2,7 +2,7 @@
 
 Current launch: standard OpenSea Drop on Arc. Contract `0x402f4ead8909145a57a45eeb27446111e6738c48` is deployed. The Drop is in preparation, not published.
 
-One public sale: 25 USDC, no buyer whitelist, planned two public mints per wallet. Complete the House-only 200 NFT allocation first; 7,577 public mints remain. These settings must be configured in OpenSea, not merely saved locally.
+One public sale: 25 USDC, no buyer whitelist or per-wallet mint cap (set the OpenSea stage cap to the 7,777 collection maximum). The House-only 200 NFT allocation has been minted; 7,577 public mints remain. These settings must be configured in OpenSea, not merely saved locally.
 
 Run `npm start` for localhost admin (4180). Production: `npm run start:public` behind an HTTPS reverse proxy on joshiastrals.thehouseofjoshi.com. Never expose the admin-mode process externally.
 

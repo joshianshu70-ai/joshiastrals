@@ -241,7 +241,7 @@
     "opensea_url": "https://opensea.io/collection/joshi-astrals",
     "discord_url": "",
     "x_url": "",
-    "per_wallet_limit": 2,
+    "per_wallet_limit": 7777,
     "launch_time": "00:00",
     "launch_timezone": "Asia/Kolkata"
   },
@@ -520,7 +520,7 @@
       "mint_assignment": "SeaDrop sequential token IDs; locally shuffled public artwork revealed later; creator knows mapping.",
       "additional_costs": "Network gas. No verified-randomness service fee.",
       "whitelist_enabled": false,
-      "per_wallet_limit": 2,
+      "per_wallet_limit": 7777,
       "mint_mode": "seadrop"
     },
     "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.17;\n\nimport {ERC721SeaDrop} from \"./vendor/seadrop/src/ERC721SeaDrop.sol\";\n\n/// @notice OpenSea Drop candidate. Inherits the official minting implementation unchanged.\n/// @dev Metadata, payout, stages and fee recipient must be configured before launch.\ncontract JoshiAstralsSeaDrop is ERC721SeaDrop {\n    address public constant HOUSE_WALLET = 0x6736d2eA9807297F0e56967361B9410854B86a5f;\n\n    constructor(address seaDrop) ERC721SeaDrop(\"Joshi Astrals\", \"ASTRAL\", _allowed(seaDrop)) {\n        require(seaDrop.code.length > 0, \"SeaDrop must be deployed\");\n        _maxSupply = 7777;\n        _royaltyInfo = RoyaltyInfo(HOUSE_WALLET, 700);\n        _transferOwnership(HOUSE_WALLET);\n        emit MaxSupplyUpdated(7777);\n        emit RoyaltyInfoUpdated(HOUSE_WALLET, 700);\n    }\n\n    function _allowed(address seaDrop) private pure returns (address[] memory allowed) {\n        allowed = new address[](1);\n        allowed[0] = seaDrop;\n    }\n}\n",

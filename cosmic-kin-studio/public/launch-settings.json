@@ -20,7 +20,7 @@
       "price_usdc": "25"
     }
   ],
-  "phase_progression": "One public sale on OpenSea; House allocation must be completed first.",
+  "phase_progression": "House allocation of 200 minted; public supply is 7,577 with no per-wallet cap after the OpenSea stage is configured to 7,777.",
   "prices_locked_in_contract": false,
   "reserve_supply": 200,
   "public_supply": 7577,
@@ -237,7 +237,7 @@
   "mint_assignment": "SeaDrop sequential token IDs; locally shuffled public artwork revealed later; creator knows mapping.",
   "additional_costs": "Network gas. No verified-randomness service fee.",
   "whitelist_enabled": false,
-  "per_wallet_limit": 2,
+  "per_wallet_limit": 7777,
   "mint_mode": "seadrop",
   "launch_date": "2026-10-25",
   "launch_time": "00:00",

@@ -19,9 +19,10 @@ if(button){
   if(busy)return;const version=++revision;button.disabled=true;status('Checking the live Arc mint settings…');
   try{const wallet=walletAddress(),data=await snapshot(wallet||ZeroAddress);if(version!==revision||busy)return;
    $('siteMintSupply').textContent=`${Number(data.stats[1]).toLocaleString()} / ${Number(data.stats[2]).toLocaleString()} minted · one supply shared with OpenSea`;
-   const q=mintQuote(data,Number($('siteMintQuantity').value));
+   const input=$('siteMintQuantity'),quantityCap=Math.min(20,Number(data.drop.maxTotalMintableByWallet)-Number(data.stats[0]),Number(data.stats[2])-Number(data.stats[1]));
+   if(quantityCap>0){input.max=String(quantityCap);if(Number(input.value)>quantityCap)input.value=String(quantityCap);}
+   const q=mintQuote(data,Number(input.value));
    $('siteMintTotal').textContent=`${formatUnits(q.value,18)} USDC + network gas`;
-   $('siteMintQuantity').querySelector('option[value="2"]').disabled=q.remaining<2;
    button.textContent=wallet?'Mint on this website':'Connect wallet to mint';button.disabled=false;
    status(wallet?`Public mint is open. This wallet can mint ${q.remaining} more across both mint pages.`:'Public mint is open. Connect an Arc wallet to mint here, or use OpenSea.');
   }catch(e){if(version===revision&&!busy){$('siteMintTotal').textContent='25 USDC each + network gas';status(explain(e));}}

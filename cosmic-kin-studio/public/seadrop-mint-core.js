@@ -6,11 +6,11 @@ const zero='0x0000000000000000000000000000000000000000';
 export function mintQuote(snapshot,quantity=1){
  const {drop,stats,timestamp,payout,feeRecipients}=snapshot;
  const price=BigInt(drop.mintPrice),start=BigInt(drop.startTime),end=BigInt(drop.endTime),limit=BigInt(drop.maxTotalMintableByWallet),minted=BigInt(stats[1]),supply=BigInt(stats[2]),used=BigInt(stats[0]),now=BigInt(timestamp);
- if(!Number.isInteger(quantity)||quantity<1||quantity>2)throw Error('Choose one or two Astrals.');
+ if(!Number.isInteger(quantity)||quantity<1||quantity>20)throw Error('Choose between 1 and 20 Astrals per transaction. You can submit additional mints.');
  if(!start||!end||!limit)throw Error('Public mint has not been configured on Arc yet.');
  if(now<start)throw Error('Public mint has not started yet.');if(now>end)throw Error('Public mint has ended.');
  if(price!==25n*10n**18n)throw Error('The live mint price differs from the approved 25 USDC. Please check the official Drop.');
- if(limit!==2n)throw Error('The public wallet limit must be configured as two before website minting opens.');
+ if(limit<7777n)throw Error('The public stage must allow up to the full 7,777 collection supply per wallet.');
  if(supply!==7777n||minted<0n||minted>supply||used<0n)throw Error('Collection supply settings need review.');
  if(minted<200n)throw Error('The House allocation must be completed before public minting opens.');
  if(!payout||payout.toLowerCase()===zero)throw Error('The creator payout is not configured.');
