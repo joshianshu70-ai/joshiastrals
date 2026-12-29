@@ -8,9 +8,9 @@
   "owner_wallet": "0x6736d2eA9807297F0e56967361B9410854B86a5f",
   "treasury_wallet": "0x6736d2eA9807297F0e56967361B9410854B86a5f",
   "royalty_recipient": "0x6736d2eA9807297F0e56967361B9410854B86a5f",
-  "sale_open": false,
+  "sale_open": true,
   "initial_release_cap": 7577,
-  "deployment_status": "Deployed on Arc; OpenSea setup pending",
+  "deployment_status": "Deployed on Arc; public mint live",
   "phases": [
     {
       "phase": 1,

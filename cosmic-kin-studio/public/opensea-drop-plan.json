@@ -20,7 +20,7 @@
       "targetQuantity": 7577
     }
   ],
-  "launchStatus": "preparation",
+  "launchStatus": "published",
   "blockingDecisions": [
     "Upload and preview the validated media + CSV in OpenSea Studio.",
     "Set payout, 7% creator earnings and 25 USDC public price in OpenSea; set the public wallet cap to the 7,777 collection maximum to remove the per-wallet limit.",
